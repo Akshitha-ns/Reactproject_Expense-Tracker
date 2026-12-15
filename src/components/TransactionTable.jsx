@@ -1,0 +1,7 @@
+import React from 'react';
+import { Pencil, Trash2, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
+import { money } from '../data';
+export default function TransactionTable({ items, onEdit, onDelete, compact=false }) {
+  if (!items.length) return <div className="empty-state"><div>₨</div><b>No transactions yet</b><p>Add your first income or expense to see it here.</p></div>;
+  return <div className="table-wrap"><table className="transaction-table"><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th>{!compact&&<th>ACTIONS</th>}</tr></thead><tbody>{items.map(t=><tr key={t.id}><td><div className="transaction-name"><span className={`transaction-symbol ${t.type}`}>{t.type==='income'?<ArrowDownLeft size={16}/>:<ArrowUpRight size={16}/>}</span><span><b>{t.title}</b><small>{t.note || (t.type==='income'?'Money received':'Money spent')}</small></span></div></td><td><span className="category-pill">{t.category}</span></td><td>{new Date(t.date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</td><td className={t.type==='income'?'positive':'negative'}>{t.type==='income'?'+':'−'}{money(t.amount)}</td>{!compact&&<td><div className="table-actions"><button title="Edit" onClick={()=>onEdit(t)}><Pencil size={16}/></button><button title="Delete" onClick={()=>onDelete(t.id)}><Trash2 size={16}/></button></div></td>}</tr>)}</tbody></table></div>;
+}
